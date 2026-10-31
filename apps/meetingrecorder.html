@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MeetingRecorder · records both sides of a call, then transcribes and summarises it · Ludek Vodicka</title>
-  <meta name="description" content="MeetingRecorder captures your speakers and your microphone as two tracks, mixes them, and turns the result into a transcript with speaker labels and a written summary. It also does push-to-talk dictation and live translated subtitles." />
+  <meta name="description" content="MeetingRecorder captures your speakers and your microphone as two tracks, mixes them, and turns the result into a transcript with speaker labels and a written summary. During a call it shows live translated subtitles or live speaker labels; between calls it does push-to-talk dictation." />
   <meta property="og:title" content="MeetingRecorder · records both sides of a call, then writes it up" />
-  <meta property="og:description" content="System audio and microphone captured separately and mixed, then a transcript with speaker labels and a summary. Push-to-talk dictation and live translated subtitles included." />
+  <meta property="og:description" content="System audio and microphone captured separately and mixed, then a transcript with speaker labels and a summary. Live subtitles, live speaker labels, dictation, and a recording prompt when a meeting starts." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ludekvodicka.github.io/apps/meetingrecorder.html" />
   <meta property="og:image" content="https://ludekvodicka.github.io/assets/img/apps/meetingrecorder/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="MeetingRecorder's main window listing recordings with their transcription state" />
+  <meta property="og:image:alt" content="MeetingRecorder's main window: the recorder card above a library of recordings with their transcription state" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://ludekvodicka.github.io/apps/meetingrecorder.html" />
 
@@ -31,7 +31,7 @@
     "applicationCategory": "DeveloperApplication",
     "url": "https://ludekvodicka.github.io/apps/meetingrecorder.html",
     "downloadUrl": "https://github.com/ludekvodicka/MeetingRecorder/releases",
-    "license": "https://opensource.org/licenses/MIT",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
     "author": { "@type": "Person", "name": "Ludek Vodicka" }
   }
   </script>
@@ -92,10 +92,10 @@
         <span class="sheet__corner sheet__corner--bl" aria-hidden="true"></span>
         <span class="sheet__corner sheet__corner--br" aria-hidden="true"></span>
         <figure class="apphero__media">
-          <img src="/assets/img/apps/meetingrecorder/hero.webp" width="700" height="650"
-               alt="MeetingRecorder's main window listing recordings with their transcription state"
+          <img src="/assets/img/apps/meetingrecorder/hero.webp" width="720" height="800"
+               alt="MeetingRecorder's main window: the recorder card above a library of recordings with their transcription state"
                fetchpriority="high" decoding="async" />
-          <figcaption class="figure__cap"><span class="figure__no">Fig. 01</span> The recordings list</figcaption>
+          <figcaption class="figure__cap"><span class="figure__no">Fig. 01</span> The recorder and the library</figcaption>
         </figure>
         <div class="apphero__body">
           <p class="apphero__kind">Desktop app · Windows, macOS, Linux</p>
@@ -107,7 +107,7 @@
               <span class="dl-btn__meta">latest release</span>
             </a>
           </div>
-          <p class="apphero__meta">Free · MIT · installers from GitHub Releases</p>
+          <p class="apphero__meta">Free · GPL-3.0 · installers from GitHub Releases</p>
         </div>
       </div>
     </section>
@@ -119,16 +119,16 @@
           <p class="section__kicker">Overview</p>
           <h2 class="section__title">The call, written <em>down</em></h2>
           <p class="section__sub">
-            Written for Google Meet and Teams calls in Czech and English. It records what comes out of your speakers and what goes into your microphone, and takes it from there.
+            Written for Google Meet, Teams and Zoom calls in Czech and English. It records what comes out of your speakers and what goes into your microphone, and takes it from there.
           </p>
         </div>
       </header>
 
-      <p>The two sides are captured as separate tracks and mixed when you stop, each with its own volume, so a quiet caller does not disappear under your own voice. Level meters run while recording, which is how you find out the wrong microphone is selected before the meeting rather than after it.</p>
+      <p>The two sides are captured as separate tracks and mixed into one M4A when you stop, each with its own volume, so a quiet caller does not disappear under your own voice. While it records, the card turns red and shows two level meters with the device names, which is how you find out the wrong microphone is selected before the meeting rather than after it. Mute mic silences your side without stopping the recording.</p>
 
-      <p>One click sends a recording for transcription: the language is detected, the text is split by speaker and timestamped, and the result lands next to the recording as a Markdown file. If you have the Claude CLI installed, another click has it read the transcript and write a summary beside it, in whatever shape your prompt asks for.</p>
+      <p>Every recording is a row in a library with a status chip and one action for its state: Transcribe, Resume, Retry or Open. Transcription goes to Soniox, which detects the language, splits the text by speaker and timestamps it; the result lands next to the recording as a Markdown file. If you have the Claude CLI installed, Clean up with AI has it read the transcript and write a summary beside it, in whatever shape your prompt asks for.</p>
 
-      <p>It also dictates. Hold the hotkey anywhere, speak, let go, and the text appears where your caret is, with your clipboard restored afterwards. And during a call it can put live subtitles under the level meters, the original above and the translation below, without touching the recording itself.</p>
+      <p>During a call it can do more. Translate puts live subtitles above the library, the original in grey and the translation below it. Speakers labels each line as you or as one of the remote participants, and you can give them names. Between calls, hold Ctrl+Space anywhere, speak, let go, and the text appears where your caret is. When a meeting starts in the browser, or in a native app on macOS, it offers to record it.</p>
 
       <div class="appfeat">
         <article class="sec-card">
@@ -136,28 +136,28 @@
           <p>Speakers and microphone captured separately and mixed on stop, each with its own level.</p>
         </article>
         <article class="sec-card">
-          <h3>Transcript with speakers</h3>
-          <p>Language detection, speaker labels and timestamps, saved next to the recording.</p>
+          <h3>Transcript and summary</h3>
+          <p>Speaker labels and timestamps from Soniox, then a summary from the Claude CLI with a prompt you can change.</p>
         </article>
         <article class="sec-card">
-          <h3>A written summary</h3>
-          <p>The Claude CLI reads the transcript and writes the summary; the prompt is yours to change.</p>
+          <h3>Live subtitles and speakers</h3>
+          <p>The other side translated as they speak, or every line labelled by who said it.</p>
+        </article>
+        <article class="sec-card">
+          <h3>Notices the meeting</h3>
+          <p>Google Meet, Zoom and Teams in Brave or Chrome through <a class="ilink" href="/apps/browser-agent.html">Browser Agent</a>, native calls on macOS. It offers, you decide.</p>
         </article>
         <article class="sec-card">
           <h3>Push-to-talk dictation</h3>
-          <p>Hold, speak, release, and the text lands where you were typing.</p>
+          <p>Hold, speak, release, and the text lands where you were typing, in any application.</p>
         </article>
         <article class="sec-card">
-          <h3>Live translated subtitles</h3>
-          <p>The other side's words appear as they speak, original above, translation below.</p>
-        </article>
-        <article class="sec-card">
-          <h3>Honest about cost</h3>
-          <p>Live subtitles stream the whole call and the recording is transcribed again afterwards. You are told, and it is off by default.</p>
+          <h3>Shows what costs money</h3>
+          <p>Live functions use paid realtime minutes. A violet strip says when they are armed or billing, and all are off by default.</p>
         </article>
       </div>
 
-      <p class="appfoot">Open source under MIT. Written and used on Windows; macOS and Linux builds ship with the caveats listed in the repository.</p>
+      <p class="appfoot">Open source under GPL-3.0. Written and used daily on Windows; macOS and Linux builds come from CI and are community-supported, with the differences listed in the repository. Official Windows and Linux AppImage builds update themselves.</p>
     </section>
 
     <section class="section" id="shots">
@@ -170,12 +170,20 @@
       </header>
       <div class="appshots__grid">
         <figure>
-          <a href="/assets/img/apps/meetingrecorder/shot-1.webp"><img src="/assets/img/apps/meetingrecorder/shot-1.webp" width="700" height="800" alt="Live subtitles appearing under the level meters during a recording" loading="lazy" decoding="async" /></a>
+          <a href="/assets/img/apps/meetingrecorder/shot-1.webp"><img src="/assets/img/apps/meetingrecorder/shot-1.webp" width="720" height="800" alt="A recording in progress with live subtitles, English originals above their Czech translations" loading="lazy" decoding="async" /></a>
           <figcaption class="figure__cap"><span class="figure__no">Fig. 02</span> Live subtitles, mid-call</figcaption>
         </figure>
         <figure>
-          <a href="/assets/img/apps/meetingrecorder/shot-2.webp"><img src="/assets/img/apps/meetingrecorder/shot-2.webp" width="560" height="520" alt="The settings window with the device and transcription options" loading="lazy" decoding="async" /></a>
-          <figcaption class="figure__cap"><span class="figure__no">Fig. 03</span> Settings</figcaption>
+          <a href="/assets/img/apps/meetingrecorder/shot-2.webp"><img src="/assets/img/apps/meetingrecorder/shot-2.webp" width="720" height="800" alt="A recording in progress with live speaker labels: Me, a named participant and Remote 2" loading="lazy" decoding="async" /></a>
+          <figcaption class="figure__cap"><span class="figure__no">Fig. 03</span> Live speaker labels</figcaption>
+        </figure>
+        <figure>
+          <a href="/assets/img/apps/meetingrecorder/shot-3.webp"><img src="/assets/img/apps/meetingrecorder/shot-3.webp" width="720" height="800" alt="Dictation on: the shortcuts, the text being heard and the last paste" loading="lazy" decoding="async" /></a>
+          <figcaption class="figure__cap"><span class="figure__no">Fig. 04</span> Dictation into any app</figcaption>
+        </figure>
+        <figure>
+          <a href="/assets/img/apps/meetingrecorder/shot-4.webp"><img src="/assets/img/apps/meetingrecorder/shot-4.webp" width="689" height="1044" alt="The settings window: output folder, meeting detection, audio devices, transcription and the Soniox key" loading="lazy" decoding="async" /></a>
+          <figcaption class="figure__cap"><span class="figure__no">Fig. 05</span> Settings</figcaption>
         </figure>
       </div>
     </section>
@@ -187,7 +195,7 @@
           <p class="section__kicker">Download</p>
           <h2 class="section__title">Get MeetingRecorder</h2>
           <p class="section__sub">
-            Installers for Windows, macOS and Linux. Transcription needs a Soniox key and the summary needs the Claude CLI; without them the recorder still records.
+            Installers for Windows, macOS (Apple Silicon) and Linux. Transcription, the live functions and dictation need a Soniox key, the summary needs the Claude CLI, and the browser meeting prompt needs Browser Agent. Without them it still records.
           </p>
         </div>
       </header>

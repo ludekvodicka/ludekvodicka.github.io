@@ -87,7 +87,7 @@ const WC_RAW = {
     ["onnx-asr", 3], ["Tesseract OCR", 4], ["Prompt engineering", 5], ["DirectML", 3], ["CUDA", 3],
     ["Voice-to-text", 5], ["Image generation", 4], ["Figma-to-React", 4], ["Electron", 6],
     ["xterm.js", 3], ["node-pty", 3], ["Agent SDK", 7], ["Jamat", 8], ["ScreenMCP", 5],
-    ["Codex", 5], ["Open source", 6],
+    ["Codex", 8], ["Open source", 6],
   ],
   web3: [
     ["Solidity", 9], ["Web3", 9], ["EVM", 8], ["Ethereum", 8], ["Hardhat", 8], ["OpenZeppelin", 7],
@@ -159,16 +159,16 @@ const ICON_GLYPHS = {
 };
 
 const WORKSHIFT = [
-  { pct: 50, label: "architecture, plans & task briefs", note: "designing the system, writing the plan, briefing the agents" },
-  { pct: 20, label: "writing code by hand",              note: "the swarm I built types the rest" },
-  { pct: 30, label: "reviewing agent output",            note: "every diff gets read before it ships" },
+  { pct: 60, label: "architecture, plans & task briefs", note: "designing the system, writing the plan, briefing the agents" },
+  { pct: 5,  label: "writing code by hand",              note: "the swarm I built types the rest" },
+  { pct: 35, label: "reviewing agent output",            note: "every diff gets read before it ships" },
 ];
 
 /* ---- How a feature actually gets built (the loop I run) --------------- */
 const PROCESS = [
   { n: "01", title: "Architect & plan", desc: "I design the system and write the plan. No code until the plan is right." },
-  { n: "02", title: "Brief & dispatch", desc: "I split the work into well-specified tasks and hand them to parallel agents." },
-  { n: "03", title: "Review & verify", desc: "Agents cross-check each other's output; I read the result and sign off." },
+  { n: "02", title: "Brief & dispatch", desc: "I split the work into tickets with acceptance criteria. Each runs in its own Jamat session and its own worktree, in parallel." },
+  { n: "03", title: "Review & verify", desc: "Review agents from two engines read the diff through separate lenses: correctness, security, architecture. A judge pass filters the findings, then I read the result and sign off." },
   { n: "04", title: "Ship & own", desc: "I deploy, wire up CI and monitoring, and own the outcome in production." },
 ];
 
@@ -185,8 +185,8 @@ const STACK = [
     era: "now",
     tag: "Force multiplier · tooling I built",
     title: "AI-assisted delivery, on my own toolchain",
-    blurb: "I built my own multi-agent tooling (Jamat, ScreenMCP, custom Claude Code agents). It does the heavy typing; the architecture and the decision to ship stay with me.",
-    tags: ["Claude Agent SDK", "MCP servers", "Multi-agent orchestration", "Human-in-the-loop", "Adversarial verification", "Local ASR · Whisper", "Python"],
+    blurb: "Claude Code and Codex, run through tooling I built: Jamat for the sessions, custom skills and review agents, and tools that give agents access with a human in control (ScreenMCP, Browser Agent, SecretKeeper, SvnTea). It does the heavy typing; the architecture and the decision to ship stay with me.",
+    tags: ["Claude Code", "Codex", "MCP servers", "Multi-agent orchestration", "Cross-engine review", "Human-in-the-loop", "Python"],
   },
   {
     era: "infra",
@@ -233,7 +233,6 @@ const PROJECT_TIERS = {
   "Jamat": "top",
   "Moonhill Crypto Operations": "top",
   "SecretKeeper": "top",
-  "Local Voice-to-Text": "hobby",
   "Home & IoT automation": "hobby",
   "CoinScorer": "hobby",
 };
@@ -265,13 +264,13 @@ const PROJECTS = [
     links: [{ label: "skipper18.com", url: "https://skipper18.com/" }],
   },
   {
-    name: "Claude Skill & Swarm Ecosystem",
+    name: "Agent Skill & Swarm Ecosystem",
     cat: "ai",
     flag: "Self-built AI swarm",
     metric: "20+ agents",
     blurb:
-      "A library of custom Claude Code skills and sub-agents I built, tuned and direct: a multi-agent project planner (plan / work / review), researchers, reviewers and debuggers, running in parallel under my orchestration, with adversarial verification before anything ships.",
-    tech: ["Claude Agent SDK", "MCP servers", "Multi-agent", "Parallel fan-out", "TypeScript"],
+      "A library of custom skills and sub-agents I built, tuned and direct, running on both Claude Code and Codex: a multi-agent project planner (plan / work / review), researchers, reviewers and debuggers. Work runs as tickets in parallel sessions, and review agents from both engines check every diff before I sign it off.",
+    tech: ["Claude Code", "Codex", "MCP servers", "Multi-agent", "Parallel fan-out", "TypeScript"],
     highlight: "Every agent's output goes through my review",
   },  {
     name: "LocalGate",
@@ -319,15 +318,16 @@ const PROJECTS = [
     links: [{ label: "github.com/ludekvodicka/DesktopAiAssistant", url: "https://github.com/ludekvodicka/DesktopAiAssistant" }],
   },
   {
-    name: "Local Voice-to-Text",
+    name: "MeetingRecorder",
     cat: "ai",
-    flag: "Open source · personal tool",
-    metric: "100% local",
+    detail: "/apps/meetingrecorder.html",
+    flag: "Open source · GPL-3.0",
+    metric: "Calls, written down",
     blurb:
-      "A privacy-first hold-to-talk dictation tool running entirely on my own GPU: Whisper/Parakeet ASR with optional LLM filler-cleanup via Ollama. Press a hotkey, speak, release, and the text pastes into any app.",
-    tech: ["Python", "Whisper / Parakeet", "onnx-asr", "Ollama", "DirectML / CUDA"],
-    highlight: "100+ languages · no cloud, ever",
-    links: [{ label: "local-dictate", url: "https://github.com/ludekvodicka/local-dictate" }],
+      "A desktop recorder for Google Meet, Teams and Zoom calls: system audio and microphone captured as two tracks and mixed, then a transcript with speaker labels and an AI summary. During a call it shows live translated subtitles or live speaker labels; between calls it does push-to-talk dictation into any app, and it offers to record when a meeting starts.",
+    tech: ["Python", "PyQt6", "Soniox realtime ASR", "Claude CLI", "WASAPI / ScreenCaptureKit", "Browser Agent"],
+    highlight: "Installers for Windows · macOS · Linux · auto-update on Windows and Linux",
+    links: [{ label: "github.com/ludekvodicka/MeetingRecorder", url: "https://github.com/ludekvodicka/MeetingRecorder" }],
   },
   {
     name: "Content & Marketing AI",
@@ -601,7 +601,7 @@ const OSS_REPOS = [
     lang: "Python",
     tag: "tool",
     featured: true,
-    desc: "Dual-track meeting recorder (system audio + mic) with transcription, speaker labels, live translated subtitles and AI summaries.",
+    desc: "Records both sides of a call, then transcribes it with speaker labels and writes an AI summary. Live subtitles, live speaker labels and push-to-talk dictation.",
   },
   {
     repo: "DesktopAiAssistant",
@@ -610,6 +610,14 @@ const OSS_REPOS = [
     tag: "AI desktop tool",
     license: "MIT",
     desc: "Windows action ring for AI text editing, translation, explanations and macros, powered by an installed Claude or Codex CLI. Configurable app profiles, history and optional Chrome / Edge integration. Windows preview; editor compatibility varies.",
+  },
+  {
+    repo: "BrowserAgentExtension",
+    name: "Browser Agent",
+    lang: "TypeScript",
+    tag: "browser extension",
+    license: "MIT",
+    desc: "Lets Claude Code or Codex do small, limited jobs in your signed-in Brave or Chrome: read Slack, Outlook or the open Gmail thread, prepare a draft you send yourself, list meeting tabs. Off until you enable it, per profile and per tool.",
   },
   {
     repo: "VifitoDesktop",
@@ -671,6 +679,13 @@ const OSS_REPOS = [
     install: "npm i -g remarkable-cli",
     license: "MIT",
     desc: "The rmcli command over rmscene-ts, rmcommunication-ts and rmindex-ts. A thin mapping: parse the arguments, call one library function, print the result.",
+  },
+  {
+    repo: "Q2A",
+    name: "Q2A",
+    lang: "PHP",
+    tag: "maintained fork",
+    desc: "A maintained fork of Question2Answer 1.8.8 on PHP 8.3 and MySQL 9: a hardened Apache container, current PHPMailer with certificate checks, configuration from the environment. Runs the Skipper support site.",
   },
   {
     repo: "ikamand",
@@ -742,7 +757,7 @@ const HOME = {
       detail: "/apps/meetingrecorder.html",
       release: { owner: "ludekvodicka", repo: "MeetingRecorder" },
       img: "assets/img/apps/meetingrecorder.webp",
-      alt: "MeetingRecorder capturing a meeting with its transcript panel",
+      alt: "MeetingRecorder's recorder card above its library of recordings",
     },
     {
       name: "Vifito Desktop",
@@ -764,6 +779,15 @@ const HOME = {
       detail: "/apps/localgate.html",
       img: "assets/img/apps/localgate.webp",
       alt: "Two terminals: a dev server answering on its name, and localgate restart and status beside it",
+    },
+    {
+      name: "Browser Agent",
+      repo: "BrowserAgentExtension",
+      kind: "Browser extension · Brave, Chrome",
+      url: "https://github.com/ludekvodicka/BrowserAgentExtension/releases/latest",
+      detail: "/apps/browser-agent.html",
+      img: "assets/img/apps/browser-agent.webp",
+      alt: "The Browser Agent popup with a connected profile and its enabled tools",
     },
     {
       name: "vscode-tortoise-git",
@@ -791,7 +815,7 @@ const TIMELINE = [
     period: "2025 → now",
     role: "Building modern web, Web3 & AI applications",
     org: "Freelance · Inventic",
-    desc: "Shipping products with my own agent tooling: the DEUSS/IDA market-surveillance platform, classification & reporting pipelines, Telegram community intelligence, and an ecosystem of custom Claude Code agents and MCP servers.",
+    desc: "Shipping products with Claude Code and Codex on my own agent tooling: the DEUSS/IDA market-surveillance platform, classification & reporting pipelines, Telegram community intelligence, an ecosystem of custom skills, review agents and MCP servers, and open-source tools such as Jamat, ScreenMCP, MeetingRecorder and Browser Agent.",
     tags: ["TypeScript", "Web3", "AI tooling"],
     era: "now",
   },
@@ -862,9 +886,10 @@ const CV = {
     "implementation, testing, CI/CD and production operations. Current stack: TypeScript, Node.js, " +
     "Next.js and Solidity/Web3 on deep C++/Qt foundations. Founder and owner of Inventic s.r.o. and " +
     "author of Skipper, a visual ORM tool with $1M+ lifetime revenue; as CTO at Moonhill Capital " +
-    "built the Web3 platforms behind $10M+ raised across 40+ token sales. Day-to-day delivery is " +
-    "accelerated by multi-agent AI tooling I built and maintain myself; the architecture and the " +
-    "responsibility for what ships stay with me.",
+    "built the Web3 platforms behind $10M+ raised across 40+ token sales. Has always been the " +
+    "architect as well as the engineer. Today leads delivery as architect and technical lead of a " +
+    "multi-agent setup built and maintained in-house: the agents write almost all of the code, while " +
+    "the design, the plan, the review of every change and the responsibility for what ships stay with me.",
   /* labels for STACK eras as rendered in the CV Skills section (tags come from STACK[].tags) */
   skillLabels: {
     core: "Core stack",

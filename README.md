@@ -12,7 +12,7 @@ server sends.
 |---|---|
 | [/](https://ludekvodicka.github.io/) | Home - three numbered catalogues of things you can install (01 Apps, 02 Tools, 03 Libraries), plus contact |
 | [/cv.html](https://ludekvodicka.github.io/cv.html) | The engineering dossier - work grid, open source, security, an animated system diagram, stack, toolbox word cloud, how I work, journey, hiring, contact |
-| `/apps/<slug>.html` | A page per app - hero screenshot, what it does, more screenshots, download buttons. Seven pages: `jamat`, `screenmcp`, `meetingrecorder`, `vifito-desktop`, `localgate`, `vscode-tortoise-git`, `vscode-tortoise-svn` |
+| `/apps/<slug>.html` | A page per app - hero screenshot, what it does, more screenshots, download buttons. Eight pages: `jamat`, `screenmcp`, `meetingrecorder`, `vifito-desktop`, `localgate`, `browser-agent`, `vscode-tortoise-git`, `vscode-tortoise-svn` |
 | `/cv-print.html` | A4 print sheet the CV PDF is rendered from - `noindex`, unlinked |
 
 ## How it's built
