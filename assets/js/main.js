@@ -413,20 +413,27 @@
 
   const extHost = (url) => new URL(url).hostname.replace(/^www\./, "");
 
+  const releasePlatforms = (d) => {
+    const ids = d.release && d.release.platforms;
+    return ids ? DL_PLATFORMS.filter((pl) => ids.indexOf(pl.id) !== -1) : DL_PLATFORMS;
+  };
+
   /* release rows: one button per platform, href points at the releases page until
      upgradeDownloadLinks() swaps in the direct asset URL. Shared by the home strip
      and the detail pages so the two can never drift apart. */
   function dlButtonsHTML(d) {
-    return d.release
-      ? DL_PLATFORMS.map((pl) => `
-          <a class="dl-btn" data-dl="${d.release.repo}:${pl.id}" href="https://github.com/${d.release.owner}/${d.release.repo}/releases/latest" target="_blank" rel="noopener">
-            <span class="dl-btn__plat">${pl.label}${pl.note ? `<em class="dl-btn__note">${pl.note}</em>` : ""}</span>
-            <span class="dl-btn__meta">latest release</span>
-          </a>`).join("")
-      : `<a class="dl-btn dl-btn--single" href="${d.url}" target="_blank" rel="noopener">
+    if (!d.release)
+      return `<a class="dl-btn dl-btn--single" href="${d.url}" target="_blank" rel="noopener">
             <span class="dl-btn__plat">Get it</span>
             <span class="dl-btn__meta">${d.kind}</span>
           </a>`;
+    const plats = releasePlatforms(d);
+    const single = plats.length === 1 ? " dl-btn--single" : "";
+    return plats.map((pl) => `
+          <a class="dl-btn${single}" data-dl="${d.release.repo}:${pl.id}" href="https://github.com/${d.release.owner}/${d.release.repo}/releases/latest" target="_blank" rel="noopener">
+            <span class="dl-btn__plat">${pl.label}${pl.note ? `<em class="dl-btn__note">${pl.note}</em>` : ""}</span>
+            <span class="dl-btn__meta">latest release</span>
+          </a>`).join("");
   }
 
   /* Sections 01 and 02 are the same row, twice: the only difference is which
@@ -535,7 +542,7 @@
         fetch(`https://api.github.com/repos/${d.release.owner}/${d.release.repo}/releases/latest`)
           .then((r) => (r.ok ? r.json() : Promise.reject()))
           .then((rel) => {
-            DL_PLATFORMS.forEach((pl) => {
+            releasePlatforms(d).forEach((pl) => {
               const asset = (rel.assets || []).find((a) => pl.match.test(a.name));
               if (!asset) return;
               // a detail page mounts the same key twice, hero and bottom CTA
