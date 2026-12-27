@@ -358,7 +358,7 @@ const PROJECTS = [
     name: "AngelsSquad Launchpad",
     cat: "web3",
     flag: "Moonhill Capital · as CTO",
-    metric: "$10M+ raised",
+    metric: "~$5M raised",
     blurb:
       "A full Web3 fundraising & token-distribution platform I built as CTO (public dApp plus operator backoffice) and the Solidity core behind it: on-chain deal management, presales, vesting and gas-efficient Merkle-proof claim distribution, with role-based access, KYC and wallet connect across EVM and non-EVM chains.",
     tech: ["Solidity", "Hardhat", "OpenZeppelin", "Next.js", "Wagmi / Viem", "Merkle proofs", "Solana", "KYC"],
@@ -902,8 +902,9 @@ const CV = {
     "AI software architect and senior full-stack engineer with 25 years of shipped production code, " +
     "from architecture and implementation to CI/CD and production operations. At CTU in Prague I design " +
     "agentic AI systems and led the architecture of a blockchain surveillance platform. Founder and owner " +
-    "of Inventic s.r.o. and author of Skipper, a visual ORM tool with $1M+ lifetime revenue; as CTO at " +
-    "Moonhill Capital I built the Web3 platforms behind $10M+ raised across 40+ token sales. I deliver with " +
+    "of Inventic s.r.o. and author of Skipper, a visual ORM tool with $1M+ lifetime revenue. As CTO at " +
+    "Moonhill Capital I built the AngelsSquad launchpad (about $5M raised across 40+ token sales) and the " +
+    "Moonhill Capital platform; together they raised $10M+. I deliver with " +
     "a multi-agent setup I built myself: agents write almost all of the code, while the design, the plan, " +
     "the review of every change and the responsibility for what ships stay with me.",
   /* labels for STACK eras as rendered in the CV Skills section (tags come from STACK[].tags) */
