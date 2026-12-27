@@ -93,7 +93,7 @@ const WC_RAW = {
     ["Solidity", 9], ["Web3", 9], ["EVM", 8], ["Ethereum", 8], ["Hardhat", 8], ["OpenZeppelin", 7],
     ["Ethers.js", 7], ["Wagmi", 7], ["Viem", 7], ["Merkle proofs", 7], ["Uniswap", 7], ["DeFi", 7],
     ["Solana", 7], ["Cosmos", 6], ["CosmJS", 5], ["Injective", 4], ["Launchpad", 7], ["IDO / presale", 6],
-    ["Vesting", 5], ["Airdrops", 6], ["Sniping bots", 6], ["Smart Order Router", 5], ["KYC", 4],
+    ["Vesting", 5], ["Airdrops", 6], ["Tokenized bonds", 6], ["Smart Order Router", 5], ["KYC", 4],
     ["Gnosis Safe", 4], ["PRBMath", 4], ["zkSync", 4], ["Arbitrum", 5], ["BSC", 4], ["AngelsSquad", 6],
     ["CCXT", 6], ["SecretKeeper", 6],
   ],
@@ -243,7 +243,7 @@ const PROJECTS = [
     name: "DEUSS / IDA",
     cat: "web3",
     groups: ["crypto", "ai"],
-    flag: "ČVUT · reference project",
+    flag: "CTU FEE Prague · Lead Architect",
     metric: "Market surveillance",
     blurb:
       "IDA (Internal Diligence Agent): a real-time market-surveillance & compliance platform for DEUSS, a blockchain bond-trading marketplace. A plugin-based, config-driven event pipeline ingests on-chain bond-contract events and external feeds; AI detection agents flag market abuse such as wash trading, spoofing, position concentration and spoof/cancel bursts. Built with ČVUT, MAMA AI and VŠE.",
@@ -413,9 +413,9 @@ const PROJECTS = [
     flag: "Freelance · on-chain automation",
     metric: "24/7 on-chain",
     blurb:
-      "Autonomous airdrop-farming and token-sniping bots: Uniswap smart-order routing for pricing, stealth scraping, EVM proxy/factory detection and Merkle-proof farming, across testnets and mainnets with 100+ wallets.",
-    tech: ["Ethers", "Uniswap SOR", "Puppeteer (stealth)", "Multi-chain"],
-    highlight: "Tier-1 sniping · 0G · Aethir · CARV",
+      "Autonomous on-chain trading and claim bots: Uniswap smart-order routing for pricing, EVM proxy/factory detection and Merkle-proof claims, across testnets and mainnets.",
+    tech: ["Ethers", "Uniswap SOR", "Puppeteer", "Multi-chain"],
+    highlight: "Smart order routing · contract scanning · multi-chain",
   },
   {
     name: "TelegramCryptoBot",
@@ -813,10 +813,26 @@ const HOME = {
 /* ---- Career evolution (now → roots) ----------------------------------- */
 const TIMELINE = [
   {
+    period: "2026 → now",
+    role: "AI Software Architect",
+    org: "CTU in Prague · Faculty of Electrical Engineering",
+    desc: "Architect and lead developer of AI Worker, an agentic automation platform with human authorization of every irreversible step and a traceable record of every run. Solution architect of AI Silo, a shared knowledge layer for chatbots and AI agents with one REST and MCP interface.",
+    tags: ["Agentic AI", "MCP", "Human-in-the-loop"],
+    era: "now",
+  },
+  {
+    period: "2026",
+    role: "Lead Architect · Blockchain Surveillance (DEUSS / IDA)",
+    org: "CTU in Prague · Faculty of Electrical Engineering",
+    desc: "Took IDA from first sketch to a complete working demonstrator in under five months: real-time monitoring of smart contract events and token transfers, wallet-level abuse detection, a plugin API for partner AI engines and a supervisor console.",
+    tags: ["Web3", "Smart contracts", "Tokenized bonds"],
+    era: "now",
+  },
+  {
     period: "2025 → now",
     role: "Building modern web, Web3 & AI applications",
     org: "Freelance · Inventic",
-    desc: "Shipping products with Claude Code and Codex on my own agent tooling: the DEUSS/IDA market-surveillance platform, classification & reporting pipelines, Telegram community intelligence, an ecosystem of custom skills, review agents and MCP servers, and open-source tools such as Jamat, ScreenMCP, MeetingRecorder and Browser Agent.",
+    desc: "Shipping with Claude Code and Codex on my own agent tooling: classification & reporting pipelines, custom skills, review agents and MCP servers, and open-source tools such as Jamat, ScreenMCP and Browser Agent.",
     tags: ["TypeScript", "Web3", "AI tooling"],
     era: "now",
   },
@@ -840,7 +856,7 @@ const TIMELINE = [
     period: "2021 → now",
     role: "Web3 Engineer",
     org: "Freelance",
-    desc: "DEX LP sniping, contract-scanning bots, presale/NFT sniping on tier-1 projects, Merkle-proof farming automation, autonomous airdrop bots and Cosmos staking automation across 100+ wallets.",
+    desc: "On-chain automation and DEX trading bots: smart order routing, contract scanning, Merkle-proof claims and Cosmos staking across EVM, Solana and Cosmos chains.",
     tags: ["DeFi", "Bots", "Multi-chain"],
     era: "core",
   },
@@ -864,7 +880,7 @@ const TIMELINE = [
     period: "2000 → 2006",
     role: "Developer · Consultant",
     org: "Self-employed",
-    desc: "The start of a professional career that began as a kid writing code: early development, consulting and project management that set the foundation for everything since.",
+    desc: "Early development, consulting and project management: the foundation for everything since.",
     tags: ["Roots"],
     era: "foundation",
   },
@@ -873,8 +889,8 @@ const TIMELINE = [
 /* ---- CV-only facts (rendered by cv.js on cv.html; not used by main.js) --- */
 const CV = {
   name: "Ludek Vodicka",
-  title: "Senior Full-Stack Engineer",
-  tagline: "TypeScript · Node.js · Web3 · Solidity · Next.js · deep C++ roots",
+  title: "AI Software Architect & Senior Full-Stack Engineer",
+  tagline: "Agentic AI · TypeScript · Node.js · Web3 · Solidity · Next.js · deep C++ roots",
   contact: {
     email: "ludek.vodicka@gmail.com",
     linkedin: "linkedin.com/in/ludekvodicka",
@@ -883,14 +899,13 @@ const CV = {
     location: "Czech Republic",
   },
   profile:
-    "Senior full-stack engineer with 25 years of shipped production code, covering architecture, " +
-    "implementation, testing, CI/CD and production operations. Current stack: TypeScript, Node.js, " +
-    "Next.js and Solidity/Web3 on deep C++/Qt foundations. Founder and owner of Inventic s.r.o. and " +
-    "author of Skipper, a visual ORM tool with $1M+ lifetime revenue; as CTO at Moonhill Capital " +
-    "built the Web3 platforms behind $10M+ raised across 40+ token sales. Has always been the " +
-    "architect as well as the engineer. Today leads delivery as architect and technical lead of a " +
-    "multi-agent setup built and maintained in-house: the agents write almost all of the code, while " +
-    "the design, the plan, the review of every change and the responsibility for what ships stay with me.",
+    "AI software architect and senior full-stack engineer with 25 years of shipped production code, " +
+    "from architecture and implementation to CI/CD and production operations. At CTU in Prague I design " +
+    "agentic AI systems and led the architecture of a blockchain surveillance platform. Founder and owner " +
+    "of Inventic s.r.o. and author of Skipper, a visual ORM tool with $1M+ lifetime revenue; as CTO at " +
+    "Moonhill Capital I built the Web3 platforms behind $10M+ raised across 40+ token sales. I deliver with " +
+    "a multi-agent setup I built myself: agents write almost all of the code, while the design, the plan, " +
+    "the review of every change and the responsibility for what ships stay with me.",
   /* labels for STACK eras as rendered in the CV Skills section (tags come from STACK[].tags) */
   skillLabels: {
     core: "Core stack",
